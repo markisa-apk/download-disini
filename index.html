@@ -64,7 +64,17 @@
     .extra-link.web-link{color:#ffe3a0;border-color:#ffcf4eaa}
     @media(max-width:350px){.extra-links{grid-template-columns:1fr}}
 
-</style>
+
+    .compact-footer{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:19px 0 25px;border-top:1px solid var(--line);background:rgba(12,4,22,.42);font-size:12px}
+    .copyright{color:var(--muted);letter-spacing:.035em}
+    .footer-privacy-links{display:flex;align-items:baseline;justify-content:center;gap:10px;flex-wrap:wrap;position:relative}
+    .footer-privacy-links .textbtn,.privacy-details summary{color:var(--accent);font-size:12px;text-decoration:underline;cursor:pointer;font-weight:500}
+    .privacy-details{position:static}.privacy-details summary{list-style:none;display:inline-block}.privacy-details summary::-webkit-details-marker{display:none}
+    .privacy-details summary:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+    .footer-separator{opacity:.55}.privacy-content{position:absolute;bottom:calc(100% + 16px);left:50%;transform:translateX(-50%);width:min(540px,calc(100vw - 40px));padding:18px;border:1px solid var(--line);border-radius:14px;background:#180b24;box-shadow:0 12px 40px #0009;z-index:8;text-align:left;color:var(--muted);line-height:1.6}
+    .privacy-content h2{color:var(--text);font-size:16px;margin:0 0 8px}.privacy-content p{font-size:13px;margin:0 0 8px}.privacy-content p:last-child{margin:0}
+
+  </style>
 </head>
 <body>
   <div class="wrap">
@@ -98,15 +108,35 @@
         <article class="step"><span class="num">02 / PERIKSA</span><h3>Periksa file</h3><p>Pastikan file berasal dari sumber yang Anda percaya dan periksa peringatan keamanan perangkat.</p></article>
         <article class="step"><span class="num">03 / BUKA</span><h3>Gunakan aplikasi</h3><p>Jika Anda memilih menginstal, ikuti petunjuk Android dan tinjau izin yang diminta aplikasi.</p></article>
       </div><p class="notice">Jangan mengabaikan peringatan keamanan perangkat. File unduhan berasal dari situs eksternal.</p></section>
-      <section id="privasi" class="privacy"><h2>Privasi &amp; pengukuran iklan</h2><p>Dengan persetujuan Anda, halaman ini menggunakan Meta Pixel untuk mengukur kunjungan dan klik tombol unduh. Meta dapat menerima informasi perangkat, browser, dan interaksi halaman untuk pengukuran iklan. Anda dapat menolak atau mengubah pilihan kapan saja. Penolakan tidak menghalangi akses tombol unduh. Informasi ini menjelaskan pelacakan pada halaman unduhan, bukan kebijakan privasi aplikasi.</p><button type="button" class="textbtn" id="manage-consent">Pengaturan privasi iklan</button> · <a class="textbtn" href="https://www.facebook.com/privacy/policy/" target="_blank" rel="noopener noreferrer">Kebijakan privasi Meta</a></section>
+      
     </main>
-    <footer><span>MARKISA APK</span><span>Halaman informasi unduhan Android</span></footer>
+    <footer class="compact-footer" id="privasi">
+  <span class="copyright">© 2026 MARKISAWIN</span>
+  <div class="footer-privacy-links">
+    <details class="privacy-details"><summary>Privacy Policy</summary>
+      <div class="privacy-content"><h2>Privasi &amp; pengukuran iklan</h2><p>Dengan persetujuan Anda, halaman ini menggunakan Meta Pixel untuk mengukur kunjungan dan klik tombol unduh. Meta dapat menerima informasi perangkat, browser, dan interaksi halaman untuk pengukuran iklan. Anda dapat menolak atau mengubah pilihan kapan saja. Penolakan tidak menghalangi akses tombol unduh. Informasi ini menjelaskan pelacakan pada halaman unduhan, bukan kebijakan privasi aplikasi. Jika penghitung independen diaktifkan, klik tombol unduh dihitung secara agregat per hari (termasuk kategori pilihan izin iklan) tanpa menyimpan identitas pengunjung di laporan. Penghitung menggunakan Google Apps Script dan tidak mengirimkan hitungan dari pengunjung yang menolak ke Meta. Layanan hosting dan Google dapat memproses informasi teknis untuk operasionalnya.</p><p><a class="textbtn" href="https://www.facebook.com/privacy/policy/" target="_blank" rel="noopener noreferrer">Kebijakan privasi Meta</a></p></div>
+    </details>
+    <span class="footer-separator" aria-hidden="true">|</span>
+    <button type="button" class="textbtn" id="manage-consent">Pengaturan Privasi</button>
+  </div>
+</footer>
   </div>
   <aside id="consent" class="cookie" aria-labelledby="consent-title" hidden><h2 id="consent-title">Pilihan privasi Anda</h2><p>Izinkan Meta Pixel untuk mengukur kunjungan dan klik unduhan? Anda tetap dapat mengunduh jika menolak.</p><div class="cookie-actions"><button type="button" id="decline">Tolak</button><button type="button" id="accept" class="accept">Izinkan</button></div></aside>
   <script>
     (() => {
       'use strict';
       const pixelIds = ['2019687715351538','1519106600259944','4480882925486428','1436184635121391'];
+      // Isi dengan URL Web App Google Apps Script yang berakhiran /exec.
+      const COUNTER_URL = 'https://script.google.com/macros/s/AKfycbw2kg4Xp4Hke1jnXZjD5TRosp69MUHC82zq5mMxaM7iWhPzN9HIn8SLlrzbHcPRnQQ9PA/exec';
+      function recordDownloadClick(granted) {
+        if (!/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(COUNTER_URL)) return;
+        // Hanya kategori agregat; tidak mengirim ID, cookie, atau URL pengunjung.
+        fetch(COUNTER_URL, {
+          method: 'POST', mode: 'no-cors', credentials: 'omit',
+          referrerPolicy: 'no-referrer', keepalive: true,
+          body: new URLSearchParams({action:'download_click', consent: granted ? 'granted' : 'other'})
+        }).catch(() => {});
+      }
       const consentKey = 'markisa_meta_consent_v1';
       const consentBox = document.getElementById('consent');
       let consent = null;
@@ -137,6 +167,7 @@
       document.getElementById('manage-consent').addEventListener('click',()=>{consentBox.hidden=false;document.getElementById('decline').focus();});
       document.querySelectorAll('#apk-download, #apk-download-poster').forEach(link => link.addEventListener('click',()=>{
         // This is a button click, NOT a completed download, installation or app open.
+        recordDownloadClick(consent === 'granted');
         if (consent === 'granted' && initialized && typeof window.fbq === 'function') {
           window.fbq('trackCustom','APKDownload',{app_name:'Markisa APK',action:'download_button_click',placement:link.id === 'apk-download-poster' ? 'poster' : 'button'});
         }
