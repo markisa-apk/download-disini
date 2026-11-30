@@ -114,7 +114,7 @@
   <span class="copyright">© 2026 MARKISAWIN</span>
   <div class="footer-privacy-links">
     <details class="privacy-details"><summary>Privacy Policy</summary>
-      <div class="privacy-content"><h2>Privasi &amp; pengukuran iklan</h2><p>Dengan persetujuan Anda, halaman ini menggunakan Meta Pixel untuk mengukur kunjungan dan klik tombol unduh. Meta dapat menerima informasi perangkat, browser, dan interaksi halaman untuk pengukuran iklan. Anda dapat menolak atau mengubah pilihan kapan saja. Penolakan tidak menghalangi akses tombol unduh. Informasi ini menjelaskan pelacakan pada halaman unduhan, bukan kebijakan privasi aplikasi. Jika penghitung independen diaktifkan, klik tombol unduh dan klik pilihan Izinkan atau Tolak dihitung secara agregat per hari (termasuk kategori izin iklan) tanpa menyimpan identitas pengunjung di laporan. Penghitung menggunakan Google Apps Script dan tidak mengirimkan hitungan dari pengunjung yang menolak ke Meta. Layanan hosting dan Google dapat memproses informasi teknis untuk operasionalnya.</p><p><a class="textbtn" href="https://www.facebook.com/privacy/policy/" target="_blank" rel="noopener noreferrer">Kebijakan privasi Meta</a></p></div>
+      <div class="privacy-content"><h2>Privasi &amp; pengukuran iklan</h2><p>Dengan persetujuan Anda, halaman ini menggunakan Meta Pixel untuk mengukur kunjungan dan klik tombol unduh. Meta dapat menerima informasi perangkat, browser, dan interaksi halaman untuk pengukuran iklan. Anda dapat menolak atau mengubah pilihan kapan saja. Penolakan tidak menghalangi akses tombol unduh. Informasi ini menjelaskan pelacakan pada halaman unduhan, bukan kebijakan privasi aplikasi. Jika penghitung independen diaktifkan, jumlah pemuatan halaman, klik tombol unduh dan klik pilihan Izinkan atau Tolak dihitung secara agregat per hari (termasuk kategori izin iklan) tanpa menyimpan identitas pengunjung di laporan. Penghitung menggunakan Google Apps Script dan tidak mengirimkan hitungan dari pengunjung yang menolak ke Meta. Layanan hosting dan Google dapat memproses informasi teknis untuk operasionalnya.</p><p><a class="textbtn" href="https://www.facebook.com/privacy/policy/" target="_blank" rel="noopener noreferrer">Kebijakan privasi Meta</a></p></div>
     </details>
     <span class="footer-separator" aria-hidden="true">|</span>
     <button type="button" class="textbtn" id="manage-consent">Pengaturan Privasi</button>
@@ -173,6 +173,8 @@
           window.fbq('trackCustom','APKDownload',{app_name:'Markisa APK',action:'download_button_click',placement:link.id === 'apk-download-poster' ? 'poster' : 'button'});
         }
       }));
+      // Hitungan agregat pemuatan halaman, tanpa ID pengunjung dan tanpa Meta Pixel.
+      recordCounter('page_visit', '');
       if (consent === 'granted') startPixel();
       else if (consent !== 'denied') consentBox.hidden = false;
     })();
