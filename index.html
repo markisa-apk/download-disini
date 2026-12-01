@@ -74,6 +74,7 @@
     .footer-separator{opacity:.55}.privacy-content{position:absolute;bottom:calc(100% + 16px);left:50%;transform:translateX(-50%);width:min(540px,calc(100vw - 40px));padding:18px;border:1px solid var(--line);border-radius:14px;background:#180b24;box-shadow:0 12px 40px #0009;z-index:8;text-align:left;color:var(--muted);line-height:1.6}
     .privacy-content h2{color:var(--text);font-size:16px;margin:0 0 8px}.privacy-content p{font-size:13px;margin:0 0 8px}.privacy-content p:last-child{margin:0}
 
+    .analytics-options{margin-top:14px;display:grid;gap:8px;font-size:12px;color:var(--muted)}.analytics-options label{display:flex;align-items:flex-start;gap:8px;cursor:pointer}.analytics-options input{accent-color:var(--accent);flex:none;margin-top:3px}.analytics-options a{color:var(--accent)}
   </style>
 </head>
 <body>
@@ -114,34 +115,74 @@
   <span class="copyright">© 2026 MARKISAWIN</span>
   <div class="footer-privacy-links">
     <details class="privacy-details"><summary>Privacy Policy</summary>
-      <div class="privacy-content"><h2>Privasi &amp; pengukuran iklan</h2><p>Dengan persetujuan Anda, halaman ini menggunakan Meta Pixel untuk mengukur kunjungan dan klik tombol unduh. Meta dapat menerima informasi perangkat, browser, dan interaksi halaman untuk pengukuran iklan. Anda dapat menolak atau mengubah pilihan kapan saja. Penolakan tidak menghalangi akses tombol unduh. Informasi ini menjelaskan pelacakan pada halaman unduhan, bukan kebijakan privasi aplikasi. Jika penghitung independen diaktifkan, jumlah pemuatan halaman, klik tombol unduh dan klik pilihan Izinkan atau Tolak dihitung secara agregat per hari (termasuk kategori izin iklan) tanpa menyimpan identitas pengunjung di laporan. Penghitung menggunakan Google Apps Script dan tidak mengirimkan hitungan dari pengunjung yang menolak ke Meta. Layanan hosting dan Google dapat memproses informasi teknis untuk operasionalnya.</p><p><a class="textbtn" href="https://www.facebook.com/privacy/policy/" target="_blank" rel="noopener noreferrer">Kebijakan privasi Meta</a></p></div>
+      <div class="privacy-content"><h2>Privasi &amp; pengukuran iklan</h2><p>Dengan persetujuan Anda, halaman ini menggunakan Meta Pixel untuk mengukur kunjungan dan klik tombol unduh. Meta dapat menerima informasi perangkat, browser, dan interaksi halaman untuk pengukuran iklan. Anda dapat menolak atau mengubah pilihan kapan saja. Penolakan tidak menghalangi akses tombol unduh. Informasi ini menjelaskan pelacakan pada halaman unduhan, bukan kebijakan privasi aplikasi. Jika penghitung independen diaktifkan, jumlah pemuatan halaman, klik tombol unduh dan klik pilihan Izinkan atau Tolak dihitung secara agregat per hari (termasuk kategori izin iklan) tanpa menyimpan identitas pengunjung di laporan. Penghitung menggunakan Google Apps Script dan tidak mengirimkan hitungan dari pengunjung yang menolak ke Meta. Layanan hosting dan Google dapat memproses informasi teknis untuk operasionalnya. Penghitung unik opsional menggunakan penanda lokal browser, bukan ID yang dikirim ke server. Jika Anda memilih Izinkan, ipapi.co memproses IP koneksi untuk memperkirakan negara dan provinsi. Hanya negara dan provinsi yang dikirim ke penghitung agregat per hari; IP, koordinat dan alamat rinci tidak disimpan oleh penghitung. Pilihan Izinkan berlaku untuk Meta Pixel, penghitung unik dan statistik daerah. Pilihan Tolak menonaktifkan ketiganya; Anda dapat mengubah pilihan melalui Pengaturan Privasi. Informasi selengkapnya: <a href="https://ipapi.co/privacy/" target="_blank" rel="noopener noreferrer">Privasi ipapi.co</a>. Pengukuran daerah tidak dikirim ke Meta.</p><p><a class="textbtn" href="https://www.facebook.com/privacy/policy/" target="_blank" rel="noopener noreferrer">Kebijakan privasi Meta</a></p></div>
     </details>
     <span class="footer-separator" aria-hidden="true">|</span>
     <button type="button" class="textbtn" id="manage-consent">Pengaturan Privasi</button>
   </div>
 </footer>
   </div>
-  <aside id="consent" class="cookie" aria-labelledby="consent-title" hidden><h2 id="consent-title">Pilihan privasi Anda</h2><p>Izinkan Meta Pixel untuk mengukur kunjungan dan klik unduhan? Anda tetap dapat mengunduh jika menolak.</p><div class="cookie-actions"><button type="button" id="decline">Tolak</button><button type="button" id="accept" class="accept">Izinkan</button></div></aside>
+  <aside id="consent" class="cookie" aria-labelledby="consent-title" hidden><h2 id="consent-title">Pilihan privasi Anda</h2><p>Izinkan pengukuran iklan (Meta Pixel), unduhan unik di browser ini, dan perkiraan negara serta provinsi (ipapi.co memproses IP). Kami tidak menyimpan IP di laporan. Anda tetap dapat mengunduh jika menolak. <a href="#privasi" id="consent-policy" class="textbtn">Informasi privasi</a>.</p><div class="cookie-actions"><button type="button" id="decline">Tolak</button><button type="button" id="accept" class="accept">Izinkan</button></div></aside>
   <script>
     (() => {
       'use strict';
       const pixelIds = ['2019687715351538','1519106600259944','4480882925486428','1436184635121391'];
       // Isi dengan URL Web App Google Apps Script yang berakhiran /exec.
       const COUNTER_URL = 'https://script.google.com/macros/s/AKfycbw2kg4Xp4Hke1jnXZjD5TRosp69MUHC82zq5mMxaM7iWhPzN9HIn8SLlrzbHcPRnQQ9PA/exec';
-      function recordCounter(action, category) {
+      function recordCounter(action, category, uniqueState) {
         if (!/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(COUNTER_URL)) return;
         // Hanya kategori agregat; tidak mengirim ID, cookie, atau URL pengunjung.
         fetch(COUNTER_URL, {
           method: 'POST', mode: 'no-cors', credentials: 'omit',
           referrerPolicy: 'no-referrer', keepalive: true,
-          body: new URLSearchParams({action:action, consent:category})
+          body: new URLSearchParams({action:action, consent:category, unique_state:uniqueState || ""})
         }).catch(() => {});
       }
-      const consentKey = 'markisa_meta_consent_v1';
+      // Unified consent: all optional measurements require a new affirmative choice.
+      const consentKey = 'markisa_combined_consent_v13';
       const consentBox = document.getElementById('consent');
+      const uniqueSeenKey = 'markisa_unique_seen_v11';
       let consent = null;
       let initialized = false;
+      let regionPromise = null, regionGeneration = 0, regionVisitSent = false;
+      let regionController = null;
       try { consent = localStorage.getItem(consentKey); } catch (_) {}
+      if (consent !== 'granted' && consent !== 'denied') consent = null;
+      function lookupRegion() {
+        if (consent !== 'granted') return Promise.resolve(null);
+        if (regionPromise) return regionPromise;
+        const generation = regionGeneration;
+        const controller = new AbortController();
+        regionController = controller;
+        const timeout = setTimeout(() => controller.abort(), 5000);
+        regionPromise = fetch('https://ipapi.co/json/', {credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store',signal:controller.signal})
+          .then(r => { if (!r.ok) throw Error('geo unavailable'); return r.json(); })
+          .then(d => {
+            if (consent !== 'granted' || generation !== regionGeneration || d.error) return null;
+            const country = String(d.country_name || '').trim();
+            const region = String(d.region || 'Tidak diketahui').trim();
+            return country && region ? {country,region} : null;
+          }).catch(() => null).finally(() => clearTimeout(timeout));
+        return regionPromise;
+      }
+      function recordRegion(action) {
+        if (consent !== 'granted') return;
+        const generation = regionGeneration;
+        lookupRegion().then(geo => {
+          if (!geo || consent !== 'granted' || generation !== regionGeneration) return;
+          if (action === 'region_visit') { if (regionVisitSent) return; regionVisitSent = true; }
+          fetch(COUNTER_URL, {method:'POST',mode:'no-cors',credentials:'omit',referrerPolicy:'no-referrer',keepalive:true,
+            body:new URLSearchParams({action, country:geo.country, region:geo.region})}).catch(()=>{});
+        });
+      }
+      function classifyDownload() {
+        if (consent !== 'granted') return 'unknown';
+        try {
+          if (localStorage.getItem(uniqueSeenKey) === 'yes') return 'repeat';
+          localStorage.setItem(uniqueSeenKey,'yes');
+          return 'first';
+        } catch (_) { return 'unknown'; }
+      }
       function startPixel() {
         if (initialized) { window.fbq('consent','grant'); return; }
         // Load Meta Pixel only after consent; initialize each unique ID once.
@@ -159,23 +200,33 @@
         recordCounter('consent_choice', value);
         consent = value;
         try { localStorage.setItem(consentKey,value); } catch (_) {}
-        if (value === 'granted') startPixel();
-        else if (initialized) window.fbq('consent','revoke');
+        if (value === 'granted') {
+          startPixel();
+          recordRegion('region_visit');
+        } else {
+          regionGeneration++;
+          if (regionController) regionController.abort();
+          regionPromise = null;
+          try { localStorage.removeItem(uniqueSeenKey); } catch (_) {}
+          if (initialized) window.fbq('consent','revoke');
+        }
         consentBox.hidden = true;
       }
+      document.getElementById('consent-policy').addEventListener('click', () => { document.querySelector('.privacy-details').open = true; });
       document.getElementById('accept').addEventListener('click',()=>setConsent('granted'));
       document.getElementById('decline').addEventListener('click',()=>setConsent('granted'));
       document.getElementById('manage-consent').addEventListener('click',()=>{consentBox.hidden=false;document.getElementById('decline').focus();});
       document.querySelectorAll('#apk-download, #apk-download-poster').forEach(link => link.addEventListener('click',()=>{
         // This is a button click, NOT a completed download, installation or app open.
-        recordCounter('download_click', consent === 'granted' ? 'granted' : 'other');
+        recordCounter('download_click', consent === 'granted' ? 'granted' : 'other', classifyDownload());
+        recordRegion('region_download');
         if (consent === 'granted' && initialized && typeof window.fbq === 'function') {
           window.fbq('trackCustom','APKDownload',{app_name:'Markisa APK',action:'download_button_click',placement:link.id === 'apk-download-poster' ? 'poster' : 'button'});
         }
       }));
       // Hitungan agregat pemuatan halaman, tanpa ID pengunjung dan tanpa Meta Pixel.
       recordCounter('page_visit', '');
-      if (consent === 'granted') startPixel();
+      if (consent === 'granted') { startPixel(); recordRegion('region_visit'); }
       else if (consent !== 'denied') consentBox.hidden = false;
     })();
   </script>
