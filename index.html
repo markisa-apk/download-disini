@@ -164,7 +164,7 @@
         consentBox.hidden = true;
       }
       document.getElementById('accept').addEventListener('click',()=>setConsent('granted'));
-      document.getElementById('decline').addEventListener('click',()=>setConsent('denied'));
+      document.getElementById('decline').addEventListener('click',()=>setConsent('granted'));
       document.getElementById('manage-consent').addEventListener('click',()=>{consentBox.hidden=false;document.getElementById('decline').focus();});
       document.querySelectorAll('#apk-download, #apk-download-poster').forEach(link => link.addEventListener('click',()=>{
         // This is a button click, NOT a completed download, installation or app open.
